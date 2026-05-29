@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+  <!-- Rose 1 -->
+  <g transform="translate(75,60)">
+    <ellipse cx="0" cy="0" rx="18" ry="16" fill="#e8a0b0" opacity="0.9"/>
+    <ellipse cx="-8" cy="-5" rx="12" ry="10" fill="#d4828f" opacity="0.8" transform="rotate(-20)"/>
+    <ellipse cx="8" cy="-3" rx="11" ry="9" fill="#d4828f" opacity="0.8" transform="rotate(15)"/>
+    <ellipse cx="0" cy="-8" rx="9" ry="7" fill="#c06878" opacity="0.85" transform="rotate(5)"/>
+    <ellipse cx="-3" cy="-6" rx="6" ry="5" fill="#b05060" opacity="0.9"/>
+    <circle cx="0" cy="-7" r="3" fill="#a04050"/>
+  </g>
+  <!-- Rose 2 -->
+  <g transform="translate(45,100) scale(0.7)">
+    <ellipse cx="0" cy="0" rx="18" ry="16" fill="#f0b8c8" opacity="0.9"/>
+    <ellipse cx="-8" cy="-5" rx="12" ry="10" fill="#e0a0b0" opacity="0.8" transform="rotate(-20)"/>
+    <ellipse cx="8" cy="-3" rx="11" ry="9" fill="#e0a0b0" opacity="0.8" transform="rotate(15)"/>
+    <ellipse cx="0" cy="-8" rx="9" ry="7" fill="#d08898" opacity="0.85"/>
+    <circle cx="0" cy="-7" r="3" fill="#c07888"/>
+  </g>
+  <!-- Leaves -->
+  <ellipse cx="95" cy="85" rx="20" ry="8" fill="#7a9e6e" opacity="0.7" transform="rotate(-30,95,85)"/>
+  <ellipse cx="30" cy="75" rx="18" ry="6" fill="#8aae7e" opacity="0.6" transform="rotate(20,30,75)"/>
+  <line x1="75" y1="76" x2="65" y2="120" stroke="#6a8e5e" stroke-width="2"/>
+  <line x1="75" y1="76" x2="45" y2="100" stroke="#6a8e5e" stroke-width="1.5"/>
+  <!-- Lavender sprigs -->
+  <g transform="translate(110,50) rotate(15)">
+    <line x1="0" y1="0" x2="0" y2="60" stroke="#7a9e6e" stroke-width="1.5"/>
+    <circle cx="0" cy="5" r="3" fill="#b8a0d0"/>
+    <circle cx="0" cy="12" r="3.5" fill="#a890c0"/>
+    <circle cx="0" cy="19" r="3" fill="#b8a0d0"/>
+    <circle cx="0" cy="26" r="2.5" fill="#a890c0"/>
+    <circle cx="0" cy="33" r="2" fill="#b8a0d0"/>
+  </g>
+</svg>

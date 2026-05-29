@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" type="image/png" href="assets/lock.png">
+
+  <!-- SEO -->
+  <title>A Romantic Digital Scrapbook</title>
+  <meta name="description" content="An interactive romantic digital scrapbook with scratch-off memories, music, and love notes. A special gift for someone special." />
+  <meta name="theme-color" content="#b76e79" />
+
+  <!-- Fonts: Playfair Display (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background particles canvas -->
+  <canvas id="bg-particle-canvas"></canvas>
+
+  <!-- Loading Overlay -->
+ <div id="loading-overlay" class="loading-overlay">
+  <div class="loader-flower">
+    <svg class="flower-svg" viewBox="0 0 100 100" width="80" height="80">
+      <g transform="translate(50,50)">
+        <path d="M0,0 C-20,-40 20,-40 0,0" fill="#b76e79" />
+        <path d="M0,0 C-20,-40 20,-40 0,0" fill="#b76e79" transform="rotate(72)" />
+        <path d="M0,0 C-20,-40 20,-40 0,0" fill="#b76e79" transform="rotate(144)" />
+        <path d="M0,0 C-20,-40 20,-40 0,0" fill="#b76e79" transform="rotate(216)" />
+        <path d="M0,0 C-20,-40 20,-40 0,0" fill="#b76e79" transform="rotate(288)" />
+        
+        <circle cx="0" cy="0" r="10" fill="#fdf6f0" />
+      </g>
+    </svg>
+  </div>
+  <p class="loading-text">Loading...</p>
+</div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       #app — Mobile-first SPA container (max 430px portrait)
+       ═══════════════════════════════════════════════════════════ -->
+  <div id="app">
+
+    <!-- Floating Back Button -->
+    <button class="back-btn hidden" id="backBtn" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <!-- ═════════════════════════════════════════════════════════
+         PHASE 1: AUTHENTICATION / LOCK SCREEN
+         ═════════════════════════════════════════════════════════ -->
+    <section id="phase-auth" class="phase" aria-label="Authentication Screen">
+
+      <!-- Romantic header text -->
+      <h1 class="auth-title">For You, Amii 💕</h1>
+      <p class="auth-subtitle">Enter the secret code</p>
+
+      <!-- Heart-shaped padlock image -->
+      <div class="lock-container">
+        <img src="assets/lock.png" alt="Heart-shaped padlock" width="120" height="120" />
+      </div>
+
+      <!-- PIN indicator dots (4 digits) -->
+      <div class="pin-display" id="pinDisplay">
+        <div class="pin-dot" data-index="0"></div>
+        <div class="pin-dot" data-index="1"></div>
+        <div class="pin-dot" data-index="2"></div>
+        <div class="pin-dot" data-index="3"></div>
+      </div>
+
+      <!-- Custom numeric keypad — NO native keyboard trigger -->
+      <div class="keypad" id="keypad" role="group" aria-label="Numeric keypad">
+        <!-- Row 1: 1, 2, 3 -->
+        <button class="key-btn" data-key="1" type="button" id="key-1">1</button>
+        <button class="key-btn" data-key="2" type="button" id="key-2">2</button>
+        <button class="key-btn" data-key="3" type="button" id="key-3">3</button>
+        <!-- Row 2: 4, 5, 6 -->
+        <button class="key-btn" data-key="4" type="button" id="key-4">4</button>
+        <button class="key-btn" data-key="5" type="button" id="key-5">5</button>
+        <button class="key-btn" data-key="6" type="button" id="key-6">6</button>
+        <!-- Row 3: 7, 8, 9 -->
+        <button class="key-btn" data-key="7" type="button" id="key-7">7</button>
+        <button class="key-btn" data-key="8" type="button" id="key-8">8</button>
+        <button class="key-btn" data-key="9" type="button" id="key-9">9</button>
+        <!-- Row 4: (empty), 0, ← delete -->
+        <button class="key-btn key-delete" data-key="delete" type="button" id="key-delete" aria-label="Delete">←</button>
+        <button class="key-btn key-zero" data-key="0" type="button" id="key-0">0</button>
+        <!-- Spacer to maintain grid alignment -->
+        <div></div>
+      </div>
+    </section>
+
+
+    <!-- ═════════════════════════════════════════════════════════
+         PHASE 2: TRANSITION / GIFT BOX
+         ═════════════════════════════════════════════════════════ -->
+    <section id="phase-gift" class="phase hidden" aria-label="Gift Reveal Screen">
+
+      <!-- Container for the gift box + glow -->
+      <div class="gift-container" id="giftBox">
+        <!-- Pulsing glow ring -->
+        <div class="gift-glow"></div>
+        <!-- Gift box image -->
+        <img src="assets/gift.png" alt="A beautifully wrapped gift box" width="220" height="220" />
+      </div>
+
+      <!-- Tap instruction -->
+      <p class="gift-hint">Tap the gift to open it ✨</p>
+
+      <!-- Particle explosion container (populated by JS) -->
+      <div class="particle-container" id="particleContainer"></div>
+    </section>
+
+
+    <!-- ═════════════════════════════════════════════════════════
+         PHASE 3: MAIN SCRAPBOOK (Interactive)
+         ═════════════════════════════════════════════════════════ -->
+    <section id="phase-scrapbook" class="phase hidden" aria-label="Digital Scrapbook">
+
+      <!-- Scattered decorative elements (positioned via JS) -->
+      <img class="decor-element decor-paper" id="decor-paper-1" src="assets/paper.png" alt="" />
+      <img class="decor-element decor-tape"   id="decor-tape-1"  src="assets/tape.svg" alt="" />
+      <img class="decor-element decor-flower" id="decor-flower-1" src="assets/flower-decor.svg" alt="" />
+      <img class="decor-element decor-paper" id="decor-paper-2" src="assets/paper.png" alt="" />
+      <img class="decor-element decor-tape"   id="decor-tape-2"  src="assets/tape.svg" alt="" />
+      <img class="decor-element decor-flower" id="decor-flower-2" src="assets/flower-decor.svg" alt="" />
+
+      <!-- Scrapbook header -->
+      <h2 class="scrapbook-title">Your Memory 💗</h2>
+      <p class="scrapbook-subtitle">"Setiap detik bersamamu selalu membuatku tersenyum... ✨"</p>
+
+      <!-- SPOTIFY-STYLE FLOATING MUSIC PLAYER (Integrated) -->
+      <div class="music-player hidden" id="musicPlayer" role="region" aria-label="Music Player">
+        <!-- Top row: Album Art + Info + Play/Pause -->
+        <div class="player-top">
+          <!-- Album Art -->
+          <div class="player-album">
+            <img src="assets/album cover.png" alt="Album artwork" width="50" height="50" />
+          </div>
+          <!-- Song Info -->
+          <div class="player-info">
+            <div class="player-title" id="songTitle">God Bless America - And All Beautiful Women In It</div>
+            <div class="player-artist" id="songArtist">Lana Del Rey</div>
+          </div>
+          <!-- Play / Pause Button -->
+          <button class="player-btn" id="playPauseBtn" type="button" aria-label="Play">
+            <!-- Play icon (default) -->
+            <svg id="iconPlay" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <!-- Pause icon (hidden by default) -->
+            <svg id="iconPause" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+        </div>
+        <!-- Progress bar row: time + slider + time -->
+        <div class="player-progress">
+          <span class="player-time" id="currentTime">0:00</span>
+          <input
+            type="range"
+            class="spotify-slider"
+            id="progressSlider"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Seek slider"
+            style="--progress: 0;"
+          />
+          <span class="player-time" id="totalTime">0:00</span>
+        </div>
+      </div>
+
+      <!-- Polaroid grid — scratch-off photo reveals -->
+      <div class="polaroid-grid" id="polaroidGrid">
+
+        <!-- Polaroid 1 -->
+        <div class="polaroid" style="--rotation: -2deg; --delay: 0.1s;">
+          <img class="polaroid-tape" src="assets/tape.svg" alt="" style="--tape-rotation: -5deg;" />
+          <div class="polaroid-photo" id="polaroid-1">
+            <img src="assets/photo 1.png" alt="Memory photo 1" />
+            <canvas class="scratch-canvas" data-polaroid="1"></canvas>
+          </div>
+          <span class="scratch-badge" data-for="1">✨ Scratch Me</span>
+          <p class="polaroid-caption">Lady in white 🤍</p>
+        </div>
+
+        <!-- Love note between polaroids -->
+        <div class="love-note" style="--delay: 0.3s;">
+          <p>"Sejak pertama kenal kamu, hari-hariku jadi terasa lebih berwarna. Terima kasih ya sudah hadir di hidupku..."</p>
+          <p class="note-signature">— Dari seseorang yang selalu mikirin kamu 🌸</p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid" style="--rotation: 1.5deg; --delay: 0.4s;">
+          <img class="polaroid-tape" src="assets/tape.svg" alt="" style="--tape-rotation: 3deg;" />
+          <div class="polaroid-photo" id="polaroid-2">
+            <img src="assets/photo 2.png" alt="Memory photo 2" />
+            <canvas class="scratch-canvas" data-polaroid="2"></canvas>
+          </div>
+          <span class="scratch-badge" data-for="2">✨ Scratch Me</span>
+          <p class="polaroid-caption">A beautiful frosty morning 🌨️</p>
+        </div>
+
+        <!-- Love note between polaroids -->
+        <div class="love-note" style="--delay: 0.3s;">
+          <p>"semesta memilih mengembang sejak 13,8 miliar tahun yang lalu, dari debu kosmiknya membentuk planet biru kecil yang disebut bumi. semesta melakukan segalanya agar aku mau tinggal di dalamnya, memunahkan dinosaurus lewat asteroid pada kepunahan massal kelima, menata gunung, lautan, dan air terjun dengan indahnya, bahkan membiarkan perang-perang besar dalam sejarah peradaban selesai sebelum kelahiranku. <br>namun dengan semua itu, aku tetap menolak untuk hadir, seolah masih ada yang kurang. hingga akhirnya, di abad ke-21, entah mengapa semesta benar-benar memutuskan aku untuk ada, dan kutemukan jawabannya pada manisnya senyummu. mungkin, kaulah keindahan terakhir yang sengaja disimpan semesta, alasan sederhana mengapa aku mau memilih hidup dan terus bernafas hari ini.</br>"</p>
+          <p class="note-signature">— Ary 🌷</p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid" style="--rotation: -1deg; --delay: 0.6s;">
+          <img class="polaroid-tape" src="assets/tape.svg" alt="" style="--tape-rotation: -2deg;" />
+          <div class="polaroid-photo" id="polaroid-3">
+            <img src="assets/photo 3.png" alt="Memory photo 3" />
+            <canvas class="scratch-canvas" data-polaroid="3"></canvas>
+          </div>
+          <span class="scratch-badge" data-for="3">✨ Scratch Me</span>
+          <p class="polaroid-caption">Blooming gracefully 🌺</p>
+        </div>
+
+        <!-- Final love message -->
+        <div class="love-note" style="--delay: 0.8s;">
+          <p>"Setiap obrolan kecil kita selalu sukses bikin aku senyum-senyum sendiri. Semoga kita bisa terus jalanin momen-momen manis bareng ya..."</p>
+          <p class="note-signature">— Untuk Amii, dari seseorang yang mengagumimu ✨</p>
+        </div>
+
+        <!-- Polaroid 4-->
+        <div class="polaroid" style="--rotation: -1deg; --delay: 0.6s;">
+          <img class="polaroid-tape" src="assets/tape.svg" alt="" style="--tape-rotation: -2deg;" />
+          <div class="polaroid-photo" id="polaroid-4">
+            <img src="assets/photo 4.png" alt="Memory photo 4" />
+            <canvas class="scratch-canvas" data-polaroid="4"></canvas>
+          </div>
+          <span class="scratch-badge" data-for="4">✨ Scratch Me</span>
+          <p class="polaroid-caption">For You Only My Lady 🌺</p>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /#app -->
+
+  <audio id="bgAudio" loop preload="auto">
+    <source src="assets/The 1975 - About You (Official).mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Hidden audio element — replace src with your own song -->
+  <audio id="audioElement" preload="metadata">
+    <source src="assets/God Bless America - And All The Beautiful Women In It.mp3" type="audio/mp3" />
+    Your browser does not support the audio element.
+  </audio>
+
+
+  <!-- Main application script -->
+  <script src="script.js"></script>
+</body>
+</html>

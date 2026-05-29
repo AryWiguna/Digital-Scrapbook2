@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60">
+  <defs>
+    <linearGradient id="tapeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f5e6d3;stop-opacity:0.7"/>
+      <stop offset="50%" style="stop-color:#f0d4c0;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#f5e6d3;stop-opacity:0.7"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="10" width="190" height="40" rx="2" fill="url(#tapeGrad)" stroke="#e0c4a8" stroke-width="0.5"/>
+  <line x1="10" y1="20" x2="190" y2="20" stroke="#e8d5c0" stroke-width="0.3" stroke-dasharray="4,3"/>
+  <line x1="10" y1="30" x2="190" y2="30" stroke="#e8d5c0" stroke-width="0.3" stroke-dasharray="4,3"/>
+  <line x1="10" y1="40" x2="190" y2="40" stroke="#e8d5c0" stroke-width="0.3" stroke-dasharray="4,3"/>
+</svg>
